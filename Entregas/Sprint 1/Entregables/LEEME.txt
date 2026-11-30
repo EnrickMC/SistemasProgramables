@@ -1,9 +1,0 @@
-Firmware copiado de cache y preparado como copia de trabajo.
-
-Antes de ejecutar:
-1. En configuracion.py sustituir CAMBIAR_CONTRASENA_WIFI por la contraseña local de Wi-Fi. El PIN y el nombre de la red se conservaron como están en el código original.
-2. Revisar pines contra el circuito físico.
-3. En el ESP32 instalar umqtt.simple si el firmware no lo incluye; Descargador.py contiene el instalador.
-4. main.py ejecuta el bucle principal al cargarse.
-
-La contraseña Wi-Fi no se reproduce aquí. El código mantiene el PIN de acceso requerido; conserva privado el repositorio. El equipo informa que el proyecto fue revisado y aprobado físicamente.
