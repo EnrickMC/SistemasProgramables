@@ -1,0 +1,10 @@
+Ejecución de reconocimiento (Windows, desde esta carpeta):
+
+1. Instalar Python 3 y ejecutar: py -m pip install -r requirements.txt
+2. Configurar CAM_URL en servidor\IA\reconocer.py con la IP actual de la ESP32-CAM.
+3. La imagen de referencia autorizado.jpg está incluida en servidor\IA\permitidos. Mantén el repositorio privado y confirma que tienes permiso para conservarla.
+4. Configurar Wi-Fi en firmware\cam\main.py y cargarlo a la ESP32-CAM.
+5. La URL Firebase se dejó como aparece en el código original.
+6. Ejecutar: py servidor\IA\reconocer.py
+
+El programa espera el modo rostro MQTT, solicita una captura HTTP, detecta y compara una cara, y publica cmd=1 si supera el umbral 0.29. El equipo informa que el proyecto integrado fue revisado y aprobado físicamente. En las pruebas de reconocimiento reportadas, 8 de 15 fueron correctas; no se registraron aperturas para personas no autorizadas y los rechazos fueron al primer intento de la persona autorizada.

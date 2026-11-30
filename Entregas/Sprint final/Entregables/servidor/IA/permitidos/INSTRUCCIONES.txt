@@ -1,0 +1,3 @@
+autorizado.jpg es la imagen de referencia que utiliza reconocer.py.
+Se incluyó en la entrega a solicitud del usuario. Mantén privado el repositorio y confirma que existe autorización para conservar y usar esta imagen.
+Si reemplazas la referencia, conserva este nombre de archivo o actualiza REF_PATH en reconocer.py.
