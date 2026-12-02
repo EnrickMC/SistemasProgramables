@@ -176,11 +176,10 @@ Esquema completo: [firebase/esquema.md](firebase/esquema.md). Configuración: [d
 
 **Prototipo final:**
 
-| Armado | Ajuste | Funcionando con la laptop |
-|---|---|---|
-| ![Prototipo armado](docs/evidencias/IMG_4238.jpg) | ![Ajuste del prototipo](docs/evidencias/IMG_4232.jpg) | ![Prototipo con la laptop](docs/evidencias/IMG_4237.jpg) |
+| Armado | Funcionando con la laptop |
+|---|---|
+| ![Prototipo armado](docs/evidencias/IMG_4238.jpg) | ![Prototipo con la laptop](docs/evidencias/IMG_4237.jpg) |
 
-Prueba en protoboard: [docs/evidencias/prueba_protoboard.jpg](docs/evidencias/prueba_protoboard.jpg).
 Capturas de la interfaz y de Firebase: [docs/evidencias/](docs/evidencias/).
 
 **Modelos 3D:** [hardware/carcasa.stl](hardware/carcasa.stl) (ensamble completo), piezas para imprimir
