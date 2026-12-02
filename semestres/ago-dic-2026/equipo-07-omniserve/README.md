@@ -140,41 +140,27 @@ En cualquier navegador ir a la url: http://localhost:8000/omniserve.html
 | 1 | DHT11 | Sensor | GPIO 4 | `omniserve/temp`, `omniserve/hum` | - | °C, % | 0-50 °C / 20-80 % |
 | 2 | Ultrasónico (HC-SR04) | Sensor | GPIO 13, 34 | `omniserve/dist` | - | cm | 2-400 |
 | 3 | HX711 (Celda de carga) | Sensor | GPIO 35, 32 | `omniserve/peso` | - | g | 0-5000 |
-| 4 | Pantalla OLED | Display | GPIO 21, 22 | - | `omniserve/pantalla` | - | - |
-| 5 | Bomba 1 / Relé 1 | Actuador | GPIO 26 | - | `omniserve/rele1/cmd` | - | 0 (ON) / 1 (OFF) |
-| 6 | Bomba 2 / Relé 2 | Actuador | GPIO 27 | - | `omniserve/rele2/cmd` | - | 0 (ON) / 1 (OFF) |
-| 7 | Bomba 3 / Relé 3 | Actuador | GPIO 14 | - | `omniserve/rele3/cmd` | - | 0 (ON) / 1 (OFF) |
-| 8 | Bomba 4 / Relé 4 | Actuador | GPIO 23 | - | `omniserve/rele4/cmd` | - | 0 (ON) / 1 (OFF) |
-| 9 | Servo 1 | Actuador | GPIO 18 | - | `omniserve/servo1/cmd` | ° | 0-180 |
-| 10 | Servo 2 | Actuador | GPIO 19 | - | `omniserve/servo2/cmd` | ° | 0-180 |
-| 11 | ESP32-CAM | Cámara | - | `omniserve/cam/frame` | - | JPEG | - |
+| 4 | Bomba 1 / Relé 1 | Actuador | GPIO 26 | - | `omniserve/rele1/cmd` | - | 0 (ON) / 1 (OFF) |
+| 5 | Bomba 2 / Relé 2 | Actuador | GPIO 27 | - | `omniserve/rele2/cmd` | - | 0 (ON) / 1 (OFF) |
+| 6 | Bomba 3 / Relé 3 | Actuador | GPIO 14 | - | `omniserve/rele3/cmd` | - | 0 (ON) / 1 (OFF) |
+| 7 | Bomba 4 / Relé 4 | Actuador | GPIO 23 | - | `omniserve/rele4/cmd` | - | 0 (ON) / 1 (OFF) |
+| 8 | Servo 1 | Actuador | GPIO 18 | - | `omniserve/servo1/cmd` | ° | 0-180 |
+| 9 | Servo 2 | Actuador | GPIO 19 | - | `omniserve/servo2/cmd` | ° | 0-180 |
 
 ---
 
 ## 🔥 Esquema Firebase
 
 ```text
-/Omniserve (Cloud Firestore)/
-  /Actuadores/{doc_id}/
-      Bomba1(rele1): false
-      Bomba2(rele2): false
-      Bomba3(rele3): false
-      Bomba4(rele4): false
-      Servo1: 0
-      Servo2: 0
-  /Sensores/{doc_id}/
-      temp: 24
-      hum: 55
-      dist: 12.4
-      peso: 250.0
-  /omniserve_logs/{doc_id}/
-      evento: "rostro_detectado"
-      accion: "secuencia_dispensado"
-      timestamp: "2026-11-23T22:30:00Z"
+/omniserve_logs/{doc_id}/
+    evento: "Rostro detectado"
+    accion: "Activacion: 2 Servos (90), 4 Reles (ON)"
+    timestamp: "2026-11-23 22:30:00"
+```
 
 ### Reglas de seguridad de Firestore
 ![Reglas de Firestore](media/reglas_firestore.png)
-```
+
 
 ---
 
@@ -187,5 +173,17 @@ _(Llenar al finalizar el proyecto — esta sección alimenta las conclusiones de
 3.
 
 ---
+
+### ⚡ Lógica de Control de Relés (Activos en Bajo / Active-Low)
+
+Los módulos de relés que controlan las 4 bombas operan con **lógica inversa (activos en bajo / active-low)**:
+
+* **Encender bomba (`ON`):** Se envía el valor **`0`** (`LOW`) al tópico correspondiente (`omniserve/rele1/cmd` a `omniserve/rele4/cmd`). Al recibir `0`, el relé cierra el circuito y activa la bomba. Por esta razón, cuando el servidor (`servidor/ia/main_ia.py`) detecta un rostro, publica `"0"` en los relés y registra el evento en Firestore como `4 Reles (ON)`.
+* **Apagar bomba (`OFF`):** Se envía el valor **`1`** (`HIGH`) al mismo tópico para abrir el circuito y cortar la alimentación de la bomba.
+
+**¿Cómo se apagan las bombas?**
+El apagado se gestiona desde la **interfaz web (`interfaz/omniserve.html`)** conectada por MQTT sobre WebSockets:
+1. **Apagado automático por temporizador:** Durante la preparación de una bebida (`prepare()`), cada bomba permanece encendida (`"0"`) únicamente durante los segundos configurados en la receta. Al cumplirse el tiempo de cada paso, el bloque `finally` ejecuta `actuate(s, false)`, publicando automáticamente **`"1"`** en `omniserve/releX/cmd` para detener el flujo.
+2. **Paro manual / de emergencia:** Si el usuario presiona **"Detener"** durante la preparación (`abortNow()`) o el botón **"Parar todo"** en Ajustes (`stopAll()`), la interfaz publica de inmediato **`"1"`** en los 4 tópicos de relés (`omniserve/rele1/cmd` a `omniserve/rele4/cmd`).
 
 *Sistemas Programables · ISC TecNM León · ago-dic-2026*
