@@ -9,9 +9,7 @@
 | Becerra Godinez Cristofer Haret | 23240370 |
 | Ramos López Héctor Daniel | 23240423 |
 
-**Video de demostración (YouTube):** https://youtu.be/OZ1dtufWd1c\
-
-**Video de demostración COMPLETO (YouTube): https://youtu.be/zTeixvln0Vk
+**Video de demostración (YouTube, 5:56):** https://youtu.be/OZ1dtufWd1c
 
 **Reporte final (PDF):** [docs/reporte_final.pdf](docs/reporte_final.pdf)
 
@@ -74,7 +72,8 @@ equipo-01-cinesphere4d/
 ├── interfaz/              aplicación JavaFX (Maven): instalar.bat, iniciar.bat
 ├── firebase/              reglas.json, esquema.md, config_ejemplo.json
 ├── hardware/              esquematico.png, carcasa.stl, Cama01..Cama15 (STL), visores 3D
-├── docs/                  reporte_final.pdf, guía de Firebase, evidencias (fotos y capturas)
+├── media/                 fotos del prototipo final
+├── docs/                  reporte_final.pdf, guía de Firebase, evidencias (capturas y pruebas)
 └── README.md
 ```
 
@@ -178,7 +177,7 @@ Esquema completo: [firebase/esquema.md](firebase/esquema.md). Configuración: [d
 
 | Armado | Funcionando con la laptop |
 |---|---|
-| ![Prototipo armado](docs/evidencias/IMG_4238.jpg) | ![Prototipo con la laptop](docs/evidencias/IMG_4237.jpg) |
+| ![Prototipo armado](media/prototipo_armado.jpg) | ![Prototipo con la laptop](media/prototipo_con_laptop.jpg) |
 
 Capturas de la interfaz y de Firebase: [docs/evidencias/](docs/evidencias/).
 
@@ -274,9 +273,46 @@ se usa solo la CAM por USB; con `--ip 192.168.1.72` se indica la IP de la CAM. E
 - Todo se guarda en la PC (`%USERPROFILE%\.cinesphere\`) y, si Firebase está configurado, también en la nube.
   `firebase/config_local.json` y la llave de servicio **no se suben** al repositorio (`.gitignore`).
 
-## 11. Documentación
+## 11. Inteligencia Artificial
+
+La IA corre en la PC (`servidor/ia/`) con **CLIP** (`openai/clip-vit-base-patch32`, librería `transformers`).
+`fuente_video.py` elige la cámara, `clasificador.py` compara cada cuadro contra varias frases por clase (la
+probabilidad de una clase es la suma de las de sus frases) y `deteccion_efectos.py` publica el video y el resultado
+en `http://localhost:8080` para la interfaz y sube cada cambio de escena a Firebase (`mqtt_bridge.py`).
+
+| Clase | Ejemplos de frases | Efecto |
+|---|---|---|
+| Cítrico | a photo of a lemon, a photo of an orange fruit, a photo of a lime | Humidificador 1, máximo 5 s |
+| Mar | a photo of the sea, ocean waves, a boat on the sea | Humidificador 2, máximo 5 s |
+| Humo / viento | a photo of smoke, thick fog, wind blowing the trees, a tornado | Humidificadores 3 y 4, ventiladores al 100 % y motor, 5 s que se renuevan |
+| Otro (nada) | a photo of a room, a photo of a person, a white wall | Ninguno |
+
+Las decisiones las toma la interfaz (`AiRules.java`) mientras el cursor del video está dentro de un bloque
+*IA automática*: cada medio segundo lee las probabilidades y una escena cuenta como detectada si pasa de **0.45 en dos
+lecturas seguidas**. Los olores (cítrico y mar) duran como máximo 5 s y entre uno y otro deben pasar al menos 90 s,
+para que no se mezclen. PyTorch se limita a 2 hilos (unos 70 ms por cuadro).
+
+## 12. Retos técnicos encontrados
+
+| Problema | Solución |
+|---|---|
+| La primera placa era un ESP32-S2, que no tiene Bluetooth | Cambiar al ESP32 clásico y reasignar todos los pines en `config.py` |
+| La OV3660 fallaba al sacar JPEG por hardware | Capturar en RGB565 y comprimir a JPEG por software |
+| El WiFi de la ESP32-CAM se caía con la cámara encendida y el video se congelaba | Mandar el video también por USB, usar solo WiFi 802.11 b/g y encender la cámara solo para ráfagas de 10 fotos |
+| La ESP32-CAM tuvo fallos de último momento | Usar una webcam USB (Logitech) conectada a la PC; `fuente_video.py` cambia de fuente sola |
+| El motor paso a paso se saltaba pasos al arrancar | Rampa de aceleración de 150 pasos y paso completo con dos bobinas |
+| Los humidificadores ACEBOTT no se prendían con nivel alto | Manejarlos como su botón (activos en bajo) y la orden `diffuser_sync` |
+| PyTorch ocupaba toda la CPU y el video bajaba a 1.4 cuadros/s | Limitarlo a 2 hilos (2.7 cuadros/s) |
+| Los olores se mezclaban si se activaban seguidos | Regla de 5 s máximo por olor y 90 s entre olores |
+| Al perder el Bluetooth los actuadores se quedaban encendidos | El ESP32 apaga todo al desconectarse |
+| Al apagar el ESP32 se perdía la posición del motor | Guardarla en `posicion.json` y recuperarla al encender |
+| El servo no llegaba a los 180° reales con pulsos de 500 a 2500 µs | Subir el pulso máximo a 2700 µs |
+| OpenCV 5 ya no trae el lector Caffe del detector de rostros | Cambiar a YuNet (`cv2.FaceDetectorYN`) |
+| Los cables de los humidificadores quedaban cortos al girar el servo | Se alargaron 16 cm |
+
+## 13. Documentación
 
 - Reporte final con conclusiones individuales: [docs/reporte_final.pdf](docs/reporte_final.pdf)
 - Tabla HAL: [docs/Tabla_HAL_cineSphere4D.docx](docs/Tabla_HAL_cineSphere4D.docx)
 - Guía de Firebase: [docs/firebase_guia.md](docs/firebase_guia.md)
-- Video de demostración: https://youtu.be/zTeixvln0Vk
+- Video de demostración: https://youtu.be/OZ1dtufWd1c
