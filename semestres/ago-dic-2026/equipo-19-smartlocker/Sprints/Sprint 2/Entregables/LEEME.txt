@@ -3,7 +3,7 @@ Instrucciones de reconocimiento facial - Sprint 2
 Archivos de esta fase:
 - firmware/cam/main.py: firmware de la ESP32-CAM.
 - IA/servidor/IA/reconocer.py: proceso Python de escritorio.
-- IA/servidor/IA/permitidos/autorizado.jpg: imagen de referencia.
+- IA/servidor/IA/permitidos/INSTRUCCIONES.txt: características de la foto que debe colocarse como autorizado.jpg.
 - requirements.txt: dependencias Python.
 - salida_esperada_reconocimiento_simulada.txt: ejemplo de consola simulado, no es evidencia de ejecucion.
 

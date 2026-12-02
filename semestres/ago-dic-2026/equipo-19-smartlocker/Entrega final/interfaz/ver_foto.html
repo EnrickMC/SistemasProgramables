@@ -86,24 +86,40 @@
   <p class="sub">Consulta, visualiza y elimina registros de Firebase (<code>accesos</code>).</p>
 
   <div class="bar">
-    <button class="btn-primary" id="btn" onclick="consultar()">Consultar</button>
-    <button class="btn-danger" id="btnAll" onclick="borrarTodos()">Borrar todos</button>
-    <span id="estado">Pulsa Consultar para cargar.</span>
+    <button class="btn-primary" id="btn" disabled>Consultar</button>
+    <button class="btn-danger" id="btnAll" disabled>Borrar todos</button>
+    <span id="estado">Iniciando sesión anónima…</span>
   </div>
 
   <div id="lista" class="grid"></div>
 
-<script>
-  const BASE =
-    "https://smartlocker-77c2e-default-rtdb.firebaseio.com/accesos";
-  const FIREBASE_URL = BASE + ".json";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+  import { getDatabase, ref, get, remove } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyCxs5Puw7DvXLTz9lriWWo1qZ8sKmboHyk",
+    authDomain: "smartlocker-77c2e.firebaseapp.com",
+    databaseURL: "https://smartlocker-77c2e-default-rtdb.firebaseio.com",
+    projectId: "smartlocker-77c2e",
+    storageBucket: "smartlocker-77c2e.firebasestorage.app",
+    messagingSenderId: "134558554271",
+    appId: "1:134558554271:web:d24a40ae8921216fd72aaa",
+    measurementId: "G-TFKQYDJJB9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
   const W = 160, H = 120, FRAME_BYTES = W * H * 2;
+  const btnConsultar = document.getElementById("btn");
+  const btnBorrarTodos = document.getElementById("btnAll");
 
-  function setEstado(texto, tipo) {
+  function setEstado(texto, tipo = "") {
     const el = document.getElementById("estado");
     el.textContent = texto;
-    el.className = tipo || "";
+    el.className = tipo;
   }
 
   function b64ARgb565(b64) {
@@ -125,7 +141,7 @@
       const r5 = (color >> 11) & 0x1F;
       const g6 = (color >> 5) & 0x3F;
       const b5 = color & 0x1F;
-      d[j]     = (r5 << 3) | (r5 >> 2);
+      d[j] = (r5 << 3) | (r5 >> 2);
       d[j + 1] = (g6 << 2) | (g6 >> 4);
       d[j + 2] = (b5 << 3) | (b5 >> 2);
       d[j + 3] = 255;
@@ -133,77 +149,29 @@
     ctx.putImageData(img, 0, 0);
   }
 
-  async function borrarUno(id, hora) {
-    const ok = confirm(
-      "¿Borrar este acceso?\n\n" + (hora || id) + "\n\nNo se puede deshacer."
-    );
-    if (!ok) return;
-
-    setEstado("Borrando…");
-    try {
-      const res = await fetch(BASE + "/" + id + ".json", { method: "DELETE" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      setEstado("Registro borrado.", "ok");
-      await consultar();
-    } catch (e) {
-      setEstado("Error al borrar: " + e.message, "error");
-      alert("No se pudo borrar. Revisa las reglas de Firebase (write).");
-    }
-  }
-
-  async function borrarTodos() {
-    const ok = confirm(
-      "¿Borrar TODOS los accesos de Firebase?\n\nEsto no se puede deshacer."
-    );
-    if (!ok) return;
-
-    setEstado("Borrando todos…");
-    document.getElementById("btnAll").disabled = true;
-    try {
-      const res = await fetch(FIREBASE_URL, { method: "DELETE" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      setEstado("Todos los registros fueron borrados.", "ok");
-      document.getElementById("lista").innerHTML =
-        '<p class="vacio">No hay registros en accesos.</p>';
-    } catch (e) {
-      setEstado("Error al borrar todos: " + e.message, "error");
-      alert("No se pudo borrar. Revisa las reglas de Firebase (write).");
-    } finally {
-      document.getElementById("btnAll").disabled = false;
-    }
-  }
-
   async function consultar() {
-    const btn = document.getElementById("btn");
-    const lista = document.getElementById("lista");
-    btn.disabled = true;
-    lista.innerHTML = "";
+    btnConsultar.disabled = true;
+    document.getElementById("lista").replaceChildren();
     setEstado("Consultando Firebase…");
-
     try {
-      const res = await fetch(FIREBASE_URL + "?_=" + Date.now());
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-
-      if (!data || typeof data !== "object") {
+      if (!auth.currentUser) throw new Error("No hay sesión autenticada.");
+      const snap = await get(ref(db, "accesos"));
+      const lista = document.getElementById("lista");
+      if (!snap.exists()) {
         lista.innerHTML = '<p class="vacio">No hay registros en accesos.</p>';
         setEstado("Base vacía o sin datos.", "ok");
         return;
       }
-
-      const items = Object.entries(data).map(([id, v]) => ({ id, ...v }));
+      const items = Object.entries(snap.val()).map(([id, v]) => ({ id, ...v }));
       items.sort((a, b) => String(b.hora || "").localeCompare(String(a.hora || "")));
-
       setEstado(items.length + " registro(s) encontrado(s).", "ok");
 
       for (const item of items) {
         const card = document.createElement("div");
         card.className = "card";
-
         const titulo = document.createElement("h3");
         titulo.textContent = item.hora || "(sin hora)";
         card.appendChild(titulo);
-
         const meta = document.createElement("div");
         meta.className = "meta";
         const partes = [];
@@ -213,51 +181,92 @@
         partes.push("id: " + item.id);
         meta.textContent = partes.join(" · ");
         card.appendChild(meta);
-
         if (item.foto) {
           try {
             const raw = b64ARgb565(item.foto);
             if (raw.length !== FRAME_BYTES) {
-              const p = document.createElement("p");
-              p.style.color = "#f87171";
-              p.style.fontSize = "0.85rem";
-              p.textContent = "Foto incompleta (" + raw.length + " bytes).";
-              card.appendChild(p);
+              const aviso = document.createElement("p");
+              aviso.className = "meta";
+              aviso.textContent = "Foto incompleta (" + raw.length + " bytes).";
+              card.appendChild(aviso);
             } else {
               const canvas = document.createElement("canvas");
               pintarCanvas(canvas, raw);
               card.appendChild(canvas);
             }
           } catch (e) {
-            const p = document.createElement("p");
-            p.style.color = "#f87171";
-            p.style.fontSize = "0.85rem";
-            p.textContent = "No se pudo decodificar la foto.";
-            card.appendChild(p);
+            const aviso = document.createElement("p");
+            aviso.className = "meta";
+            aviso.textContent = "No se pudo decodificar la foto.";
+            card.appendChild(aviso);
           }
         } else {
-          const p = document.createElement("p");
-          p.className = "meta";
-          p.textContent = "Sin foto en este registro.";
-          card.appendChild(p);
+          const aviso = document.createElement("p");
+          aviso.className = "meta";
+          aviso.textContent = "Sin foto en este registro.";
+          card.appendChild(aviso);
         }
-
         const btnDel = document.createElement("button");
         btnDel.className = "btn-danger btn-small";
         btnDel.textContent = "Borrar este";
-        btnDel.onclick = () => borrarUno(item.id, item.hora);
+        btnDel.addEventListener("click", () => borrarUno(item.id, item.hora));
         card.appendChild(btnDel);
-
         lista.appendChild(card);
       }
     } catch (e) {
       setEstado("Error: " + e.message, "error");
-      lista.innerHTML =
-        '<p class="vacio">No se pudo cargar. Revisa internet y las reglas de la base.</p>';
+      document.getElementById("lista").innerHTML =
+        '<p class="vacio">No se pudo cargar. Revisa la conexión y la autenticación de Firebase.</p>';
     } finally {
-      btn.disabled = false;
+      btnConsultar.disabled = !auth.currentUser;
     }
   }
+
+  async function borrarUno(id, hora) {
+    if (!confirm("¿Borrar este acceso?\n\n" + (hora || id) + "\n\nNo se puede deshacer.")) return;
+    try {
+      if (!auth.currentUser) throw new Error("No hay sesión autenticada.");
+      await remove(ref(db, "accesos/" + id));
+      setEstado("Registro borrado.", "ok");
+      await consultar();
+    } catch (e) {
+      setEstado("Error al borrar: " + e.message, "error");
+      alert("No se pudo borrar. La operación requiere una sesión autenticada y permiso de escritura.");
+    }
+  }
+
+  async function borrarTodos() {
+    if (!confirm("¿Borrar TODOS los accesos de Firebase?\n\nEsto no se puede deshacer.")) return;
+    btnBorrarTodos.disabled = true;
+    try {
+      if (!auth.currentUser) throw new Error("No hay sesión autenticada.");
+      await remove(ref(db, "accesos"));
+      setEstado("Todos los registros fueron borrados.", "ok");
+      document.getElementById("lista").innerHTML = '<p class="vacio">No hay registros en accesos.</p>';
+    } catch (e) {
+      setEstado("Error al borrar todos: " + e.message, "error");
+      alert("No se pudo borrar. La operación requiere una sesión autenticada y permiso de escritura.");
+    } finally {
+      btnBorrarTodos.disabled = !auth.currentUser;
+    }
+  }
+
+  btnConsultar.addEventListener("click", consultar);
+  btnBorrarTodos.addEventListener("click", borrarTodos);
+  onAuthStateChanged(auth, async (user) => {
+    btnConsultar.disabled = !user;
+    btnBorrarTodos.disabled = !user;
+    if (user) {
+      setEstado("Sesión anónima autenticada. Pulsa Consultar.", "ok");
+      return;
+    }
+    setEstado("Iniciando sesión anónima…");
+    try {
+      await signInAnonymously(auth);
+    } catch (e) {
+      setEstado("Error al iniciar sesión: " + e.message, "error");
+    }
+  });
 </script>
 </body>
 </html>

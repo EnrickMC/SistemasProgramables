@@ -7,7 +7,11 @@
 # Semestre: ago-dic-2026
 # ============================================
 """Punto de entrada solicitado para el proceso de reconocimiento/MQTT."""
-from ia.reconocer import main
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ia"))
+from reconocer import main
 
 if __name__ == "__main__":
     main()

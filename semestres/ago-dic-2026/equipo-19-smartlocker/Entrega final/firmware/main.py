@@ -1,14 +1,14 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: main.py
-# Objetivo: Coordinar sensores, teclado, alarmas y control del locker por MQTT.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Controlar el locker con sensores, teclado, actuadores y MQTT en el ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ============================================================
 # main
-# PIN 2005+# abre | D cierra | * borra | A = modo rostro
+# Ingresa el PIN y pulsa # para abrir | D cierra | * borra | A = modo rostro
 # LDR: CERRADO+luz = alarma (se apaga sin luz o al abrir)
 #      ABIERTO+5s oscuro = cerrar
 # DHT 10 s | Ultrasonico 15 s
@@ -200,7 +200,7 @@ def main():
     except Exception as e:
         print("MQTT al inicio:", e)
 
-    print("PIN: 2005+# | D cierra | A = rostro | * borra")
+    print("Ingresa el PIN y pulsa # para abrir | D cierra | A = rostro | * borra")
     ultimo_sensores = ticks_ms()
     ultimo_dht = ticks_ms()
 

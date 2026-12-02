@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: configuracion.py
-# Objetivo: Definir pines, tópicos, intervalos y parámetros del ESP32.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Definir pines, redes, broker, tópicos y parámetros del ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ============================================================
 # configuracion
 # ============================================================
@@ -35,13 +35,7 @@ LDR_LUZ_ES_0 = True
 FILAS = [13, 12, 14, 27]
 COLS = [26, 33, 32, 15]
 
-TECLAS = [
-    ["1", "2", "3", "A"],
-    ["4", "5", "6", "B"],
-    ["7", "8", "9", "C"],
-    ["*", "0", "#", "D"],
-]
-
+# PIN de ejemplo. Cámbialo antes de usar el locker en una aplicación real.
 PIN_CORRECTO = "2005"
 
 WIFI_REDES = [

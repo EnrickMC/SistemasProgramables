@@ -8,7 +8,7 @@
 # ============================================
 # ============================================================
 # main
-# PIN 2005+# abre | D cierra | * borra | A = modo rostro
+# Ingresa el PIN y pulsa # para abrir | D cierra | * borra | A = modo rostro
 # LDR: CERRADO+luz = alarma (se apaga sin luz o al abrir)
 #      ABIERTO+5s oscuro = cerrar
 # DHT 10 s | Ultrasonico 15 s
@@ -200,7 +200,7 @@ def main():
     except Exception as e:
         print("MQTT al inicio:", e)
 
-    print("PIN: 2005+# | D cierra | A = rostro | * borra")
+    print("Ingresa el PIN y pulsa # para abrir | D cierra | A = rostro | * borra")
     ultimo_sensores = ticks_ms()
     ultimo_dht = ticks_ms()
 

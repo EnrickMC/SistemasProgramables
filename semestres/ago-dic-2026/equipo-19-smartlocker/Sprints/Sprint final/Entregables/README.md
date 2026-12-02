@@ -1,22 +1,18 @@
-# SmartLocker - materiales del Sprint final
+# SmartLocker — materiales históricos del Sprint final
 
-Esta carpeta conserva el paquete original de trabajo por sprint. La copia organizada para una entrega independiente esta en `../Entrega final/`.
+Esta carpeta conserva código y artefactos como registro del desarrollo por Sprint. La estructura vigente de entrega está en `../../../Entrega final/`; el reporte técnico y las conclusiones finales se encuentran únicamente allí y no se duplican en este Sprint.
 
-## Contenido de este paquete
+## Contenido histórico
 
-- `firmware/`: firmware del controlador ESP32 y modulos MicroPython.
-- `servidor/cam/main.py`: firmware para la ESP32-CAM.
-- `servidor/IA/`: reconocedor Python e imagen de referencia.
-- `firebase/`: esquema aprobado y reglas actuales, sin cambios.
-- `interfaz/`: panel y consulta del historial.
-- `evidencias/`: fotografias del prototipo.
-- `docs/reporte_final.pdf`: reporte tecnico con portada e indice.
-- `requirements.txt`: dependencias del reconocedor de escritorio.
+- `firmware/` y `servidor/`: fuentes conservadas del estado previo de los dispositivos y del servidor.
+- `firebase/` e `interfaz/`: copias históricas; consulta `VERSIONES_ANTERIORES.md` para identificar los archivos de reglas y panel que no son vigentes.
+- `linea_base_antes_ajuste_firebase/`: copia de referencia previa al ajuste de reglas.
+- `evidencias/`: fotografías del prototipo.
+- `personalizacion.md` y `requirements.txt`: instrucciones y dependencias conservadas de esta etapa.
 
-Instala dependencias desde esta carpeta con `py -m pip install -r requirements.txt` y ejecuta el reconocedor con `py servidor/IA/reconocer.py`, despues de revisar `personalizacion.md` y configurar la IP de la camara.
+La fotografía personal `autorizado.jpg` no se distribuye en el repositorio público. La imagen se agrega localmente siguiendo las instrucciones de la carpeta de referencia de la entrega vigente.
 
-La salida simulada de reconocimiento se encuentra en `../../Sprint 2/Entregables/salida_esperada_reconocimiento_simulada.txt`. Es ilustrativa y no representa una captura ni una prueba ejecutada.
+El reporte vigente es `../../../Entrega final/docs/reporte_final.pdf` y las conclusiones vigentes son `../../../Entrega final/Conclusiones/Conclusiones_entrega_final.pdf`.
 
-Video: https://youtu.be/l1iNZ4U15hg
-Simulacion: https://wokwi.com/projects/475606090794091521
-
+Video: https://youtu.be/l1iNZ4U15hg  
+Simulación: https://wokwi.com/projects/475606090794091521

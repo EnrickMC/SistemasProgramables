@@ -1,6 +1,11 @@
 {
   "rules": {
-    ".read": "now < 1796018400000",
-    ".write": "now < 1796018400000"
+    "accesos": {
+      ".read": "auth != null",
+      ".write": "auth != null && newData.val() == null",
+      "$id": {
+        ".write": "(newData.hasChildren(['hora', 'foto']) && !data.exists()) || (auth != null && !newData.exists())"
+      }
+    }
   }
 }

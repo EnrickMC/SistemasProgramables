@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: mqtt_cliente.py
-# Objetivo: Conectar el ESP32 a Wi-Fi y gestionar publicación/suscripción MQTT.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Gestionar conexión, suscripción y publicación MQTT del ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ============================================================
 # mqtt_cliente
 # ============================================================

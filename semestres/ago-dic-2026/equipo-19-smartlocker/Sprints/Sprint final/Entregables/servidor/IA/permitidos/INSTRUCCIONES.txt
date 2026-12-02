@@ -1,3 +1,12 @@
-autorizado.jpg es la imagen de referencia que utiliza reconocer.py.
-Se incluyó en la entrega a solicitud del usuario. Mantén privado el repositorio y confirma que existe autorización para conservar y usar esta imagen.
-Si reemplazas la referencia, conserva este nombre de archivo o actualiza REF_PATH en reconocer.py.
+FOTOGRAFÍA DE REFERENCIA PARA RECONOCIMIENTO FACIAL
+
+Coloca el archivo en esta carpeta con el nombre autorizado.jpg.
+
+La foto personal no está incluida en la entrega. Usa una fotografía JPEG con estas características:
+- Una sola persona, mirando de frente a la cámara.
+- Rostro centrado, completo y enfocado, sin mascarilla, lentes oscuros, cabello u objetos que lo cubran.
+- Iluminación uniforme sobre el rostro, sin contraluz ni sombras fuertes.
+- Cámara a la altura del rostro, con poco ángulo y una distancia que permita reconocer claramente las facciones.
+- Fondo sencillo; evita otras caras, filtros, reflejos, movimiento o compresión excesiva.
+
+Usa el mismo rostro autorizado que se pretende validar. La captura de la ESP32-CAM tiene resolución de 160x120, así que conviene que el rostro ocupe una parte visible del encuadre. El reconocedor busca el archivo autorizado.jpg en esta carpeta al iniciar. No cambies el nombre sin actualizar REF_PATH en reconocer.py.

@@ -1,7 +1,15 @@
+# Proyecto: SmartLocker
+# Archivo: Sprints/Sprint 1/Entregables/firmware/main.py
+# Objetivo: Controlar sensores, teclado, actuadores y comunicación MQTT del ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
+# Semestre: ago-dic-2026
+# ============================================
+
 # ============================================================
 # SmartLocker - main.py
 # DHT11 + HC-SR04 + Teclado 4x4 + Buzzer + OLED + MQTT
-# PIN: 2005 + # abre | D = cerrar manualmente | * = borrar
+# PIN de ejemplo en configuracion.py + # abre | D = cerrar manualmente | * = borrar
 # MQTT: mensaje "1" abre, mensaje "0" cierra
 # ============================================================
 
@@ -103,7 +111,7 @@ def main():
     except Exception as e:
         print("MQTT no disponible al iniciar; se intentara reconectar:", e)
 
-    print("PIN: 2005 + # abre | D cierra | * borra")
+    print("Ingresa PIN de ejemplo y pulsa # | D cierra | * borra")
 
     while True:
         k = act.leer_teclado()

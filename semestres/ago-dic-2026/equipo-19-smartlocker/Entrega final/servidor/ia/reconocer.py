@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: reconocer.py
-# Objetivo: Comparar el rostro capturado con una referencia y enviar el comando MQTT.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Solicitar la captura de la cámara, detectar/comparar rostros y publicar el resultado por MQTT.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 import os
 import time
 import requests

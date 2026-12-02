@@ -54,9 +54,7 @@
     .badge.ok { background: #166534; color: #bbf7d0; }
     .badge.warn { background: #854d0e; color: #fef08a; }
     .badge.alarm { background: #991b1b; color: #fecaca; animation: pulse 1s infinite; }
-    @keyframes pulse {
-      50% { opacity: 0.7; }
-    }
+    @keyframes pulse { 50% { opacity: 0.7; } }
     .bar {
       display: flex;
       flex-wrap: wrap;
@@ -154,11 +152,30 @@
   <div class="bar">
     <button class="btn-primary" id="btn" onclick="consultar()">Consultar</button>
     <button class="btn-danger" id="btnAll" onclick="borrarTodos()">Borrar todos</button>
-    <span id="estado">Pulsa Consultar para cargar fotos.</span>
+    <span id="estado">Iniciando sesión anónima…</span>
   </div>
   <div id="lista" class="grid"></div>
 
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+  import { getDatabase, ref, get, remove } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCxs5Puw7DvXLTz9lriWWo1qZ8sKmboHyk",
+    authDomain: "smartlocker-77c2e.firebaseapp.com",
+    databaseURL: "https://smartlocker-77c2e-default-rtdb.firebaseio.com",
+    projectId: "smartlocker-77c2e",
+    storageBucket: "smartlocker-77c2e.firebasestorage.app",
+    messagingSenderId: "134558554271",
+    appId: "1:134558554271:web:d24a40ae8921216fd72aaa",
+    measurementId: "G-TFKQYDJJB9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
   const MQTT_URL = "wss://broker.hivemq.com:8884/mqtt";
   const P = "smartlocker/equipo_7_esp32_6b29c81d";
   const TOPIC_CMD = P + "/cmd";
@@ -248,20 +265,17 @@
     });
   }
 
-  function enviarCmd(valor) {
+  window.enviarCmd = function (valor) {
     if (!client || !client.connected) {
       alert("MQTT no conectado");
       return;
     }
     client.publish(TOPIC_CMD, valor, { qos: 0 });
     setMqttMsg(valor === "1" ? "Comando ABRIR enviado" : "Comando CERRAR enviado", "ok");
-  }
+  };
 
   conectarMqtt();
 
-  // ===== FIREBASE =====
-  const BASE = "https://smartlocker-77c2e-default-rtdb.firebaseio.com/accesos";
-  const FIREBASE_URL = BASE + ".json";
   const W = 160, H = 120, FRAME_BYTES = W * H * 2;
 
   function setEstado(texto, tipo) {
@@ -297,45 +311,50 @@
     ctx.putImageData(img, 0, 0);
   }
 
-  async function borrarUno(id, hora) {
+  async function asegurarAuth() {
+    if (auth.currentUser) return;
+    await signInAnonymously(auth);
+  }
+
+  window.borrarUno = async function (id, hora) {
     if (!confirm("¿Borrar este acceso?\n\n" + (hora || id))) return;
     try {
-      const res = await fetch(BASE + "/" + id + ".json", { method: "DELETE" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      await asegurarAuth();
+      await remove(ref(db, "accesos/" + id));
       setEstado("Registro borrado.", "ok");
-      await consultar();
+      await window.consultar();
     } catch (e) {
       setEstado("Error al borrar: " + e.message, "error");
     }
-  }
+  };
 
-  async function borrarTodos() {
+  window.borrarTodos = async function () {
     if (!confirm("¿Borrar TODOS los accesos?")) return;
     try {
-      const res = await fetch(FIREBASE_URL, { method: "DELETE" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      await asegurarAuth();
+      await remove(ref(db, "accesos"));
       setEstado("Todos borrados.", "ok");
       document.getElementById("lista").innerHTML = '<p class="vacio">No hay registros.</p>';
     } catch (e) {
       setEstado("Error: " + e.message, "error");
     }
-  }
+  };
 
-  async function consultar() {
+  window.consultar = async function () {
     const btn = document.getElementById("btn");
     const lista = document.getElementById("lista");
     btn.disabled = true;
     lista.innerHTML = "";
     setEstado("Consultando Firebase…");
     try {
-      const res = await fetch(FIREBASE_URL + "?_=" + Date.now());
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      if (!data || typeof data !== "object") {
+      await asegurarAuth();
+      const snap = await get(ref(db, "accesos"));
+      if (!snap.exists()) {
         lista.innerHTML = '<p class="vacio">No hay registros.</p>';
         setEstado("Base vacía.", "ok");
         return;
       }
+      const data = snap.val();
       const items = Object.entries(data).map(([id, v]) => ({ id, ...v }));
       items.sort((a, b) => String(b.hora || "").localeCompare(String(a.hora || "")));
       setEstado(items.length + " registro(s).", "ok");
@@ -367,16 +386,29 @@
         const btnDel = document.createElement("button");
         btnDel.className = "btn-danger btn-small";
         btnDel.textContent = "Borrar este";
-        btnDel.onclick = () => borrarUno(item.id, item.hora);
+        btnDel.onclick = () => window.borrarUno(item.id, item.hora);
         card.appendChild(btnDel);
         lista.appendChild(card);
       }
     } catch (e) {
       setEstado("Error: " + e.message, "error");
+      console.error(e);
     } finally {
       btn.disabled = false;
     }
-  }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      setEstado("Sesión anónima OK. Pulsa Consultar.", "ok");
+    } else {
+      try {
+        await signInAnonymously(auth);
+      } catch (e) {
+        setEstado("Error login anónimo: " + e.message, "error");
+      }
+    }
+  });
 </script>
 </body>
 </html>

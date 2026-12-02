@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
-# Archivo: main.py (ESP32-CAM)
-# Objetivo: Capturar imágenes, exponerlas por HTTP y guardar accesos en Firebase.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Archivo: main.py
+# Objetivo: Capturar imágenes en ESP32-WROVER-E, atender HTTP, MQTT y guardar accesos en Firebase.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ==========================================
 # ESP32-CAM - MQTT con HTTP para IA y se envia a Firebase
 # foto=1 =sube acceso a Firebase

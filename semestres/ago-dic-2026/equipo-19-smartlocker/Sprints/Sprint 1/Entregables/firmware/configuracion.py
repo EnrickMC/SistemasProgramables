@@ -1,3 +1,11 @@
+# Proyecto: SmartLocker
+# Archivo: Sprints/Sprint 1/Entregables/firmware/configuracion.py
+# Objetivo: Definir pines, redes, broker, tópicos y parámetros del firmware del ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
+# Semestre: ago-dic-2026
+# ============================================
+
 # ============================================================
 # configuracion.py - Pines, PIN, Wi-Fi y topicos MQTT
 # ============================================================
@@ -26,6 +34,7 @@ TECLAS = [
 ]
 
 # Seguridad local
+# PIN de ejemplo; cambia PIN_CORRECTO antes de usarlo en una aplicación real.
 PIN_CORRECTO = "2005"
 
 # ------------------------------------------------------------

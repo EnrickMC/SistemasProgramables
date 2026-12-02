@@ -1,3 +1,11 @@
+# Proyecto: SmartLocker
+# Archivo: Sprints/Sprint 1/Entregables/firmware/lib/ssd1306.py
+# Objetivo: Proporcionar el controlador MicroPython para pantallas OLED SSD1306.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
+# Semestre: ago-dic-2026
+# ============================================
+
 # MicroPython SSD1306 OLED driver, I2C and SPI interfaces
 
 from micropython import const

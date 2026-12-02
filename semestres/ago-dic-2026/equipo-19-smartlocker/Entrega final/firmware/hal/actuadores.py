@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: actuadores.py
-# Objetivo: Controlar el teclado, el buzzer y el relevador del solenoide.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Implementar teclado y control de buzzer, relevador y solenoide para el ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ============================================================
 # actuadores
 # ============================================================
@@ -14,6 +14,12 @@ from machine import Pin, PWM
 from time import sleep, ticks_ms
 import configuracion
 
+# HAL de actuadores:
+# - Buzzer activo/PWM: GPIO 25.
+# - Relevador activo en LOW: GPIO 23; conmuta la alimentación de 12 V.
+# - Solenoide de 12 V: actuador de cierre, accionado mediante el relevador
+#   durante SOLENOIDE_MS (1500 ms por defecto). No tiene GPIO propio.
+# El teclado es una entrada y no se cuenta como actuador.
 # Mapeo
 TECLAS = [
     ["D", "C", "B", "A"],

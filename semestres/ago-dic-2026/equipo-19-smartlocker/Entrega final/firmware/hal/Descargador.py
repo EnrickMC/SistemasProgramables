@@ -1,11 +1,11 @@
-# ============================================
 # Proyecto: SmartLocker
 # Archivo: Descargador.py
-# Objetivo: Instalar umqtt.simple en el ESP32 mediante la red configurada.
-# Equipo: Mora Vazquez Christian Omar (23241074); Muñoz Vázquez Cesar Adrián (23240346); Martínez Barcenas Carlos Enrique (23240394).
-# Materia: Sistemas Programables - ISC TecNM León
+# Objetivo: Conectar el ESP32 S1 a Wi-Fi e instalar umqtt.simple cuando sea necesario.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
 # Semestre: ago-dic-2026
 # ============================================
+
 # ============================================================
 # Descargador.py
 # Conecta a una de las redes de configuracion.py e instala umqtt.simple.

@@ -42,6 +42,7 @@ TECLAS = [
     ["*", "0", "#", "D"],
 ]
 
+# PIN de ejemplo. Cámbialo antes de usar el locker en una aplicación real.
 PIN_CORRECTO = "2005"
 
 WIFI_REDES = [

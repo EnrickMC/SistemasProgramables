@@ -1,3 +1,11 @@
+# Proyecto: SmartLocker
+# Archivo: Sprints/Sprint 1/Entregables/firmware/mqtt_cliente.py
+# Objetivo: Gestionar la conexión MQTT, suscripciones y publicaciones del ESP32 S1.
+# Equipo: Carlos Enrique Martínez Bárcenas (23240394); Christian Omar Mora Vázquez (23241074); César Adrián Muñoz Vázquez (23240346).
+# Materia: Sistemas Programables — ISC TecNM León
+# Semestre: ago-dic-2026
+# ============================================
+
 # ============================================================
 # mqtt_cliente.py - Multi-Wi-Fi + cliente MQTT con reintentos
 # Requiere WIFI_REDES y datos MQTT en configuracion.py
