@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/model/Preset.java
  * Objetivo:  Modelo de un preset (línea de tiempo guardada, suelta o asociada a un video) y su conversión a JSON
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

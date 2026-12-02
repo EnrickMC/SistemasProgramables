@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/service/CameraViewer.java
  * Objetivo:  Arrancar la IA de la PC (deteccion_efectos.py) y leer su video MJPEG y la escena detectada para la interfaz
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

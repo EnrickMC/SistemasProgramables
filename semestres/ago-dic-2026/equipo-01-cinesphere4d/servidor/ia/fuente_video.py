@@ -2,7 +2,7 @@
 # Proyecto:  CineSphere
 # Archivo:   servidor/ia/fuente_video.py
 # Objetivo:  Elegir sola de dónde leer el video de la ESP32-CAM: por USB si está conectada, si no por WiFi
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

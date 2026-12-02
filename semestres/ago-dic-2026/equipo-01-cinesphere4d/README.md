@@ -1,7 +1,7 @@
 # CineSphere 4D
 
 **Materia:** Sistemas Programables · Ingeniería en Sistemas Computacionales · TecNM campus León · ago-dic 2026
-**Equipo 4:**
+**Equipo 01:**
 
 | Integrante | No. de control |
 |---|---|

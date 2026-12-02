@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   net/wifi_ap.py
 # Objetivo:  Levantar la red WiFi propia del ESP32 (modo punto de acceso) y devolver su IP
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

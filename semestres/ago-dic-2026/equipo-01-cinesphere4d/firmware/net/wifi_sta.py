@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   net/wifi_sta.py
 # Objetivo:  Conectar el ESP32 a una red WiFi existente (modo estación); aún no se usa en main.py
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

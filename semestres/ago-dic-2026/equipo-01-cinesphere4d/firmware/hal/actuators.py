@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   hal/actuators.py
 # Objetivo:  Agrupar todas las salidas (ventiladores, paso a paso, servo, difusores) en un solo objeto
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

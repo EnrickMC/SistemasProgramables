@@ -1,6 +1,6 @@
 # Esquema de Firebase Realtime Database — CineSphere
 
-Proyecto CineSphere · Equipo 4 · Sistemas Programables (ISC TecNM León) · ago-dic-2026
+Proyecto CineSphere · Equipo 01 · Sistemas Programables (ISC TecNM León) · ago-dic-2026
 
 La base de datos la escriben dos programas de la PC con la **misma llave de cuenta de servicio**:
 

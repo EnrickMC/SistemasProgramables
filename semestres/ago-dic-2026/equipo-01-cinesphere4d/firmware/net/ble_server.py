@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   net/ble_server.py
 # Objetivo:  Servidor Bluetooth Low Energy con PIN que recibe en JSON las órdenes de la interfaz (modo BLE)
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/service/BluetoothEsp32Client.java
  * Objetivo:  Cliente Bluetooth Low Energy (servicio UART de Nordic) para mandar órdenes JSON con PIN al ESP32
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

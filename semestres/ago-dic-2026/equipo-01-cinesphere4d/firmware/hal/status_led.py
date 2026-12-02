@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   hal/status_led.py
 # Objetivo:  Indicar con el LED de la placa que el ESP32 está listo o atendiendo una petición
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

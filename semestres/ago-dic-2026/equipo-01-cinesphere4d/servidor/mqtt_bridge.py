@@ -2,7 +2,7 @@
 # Proyecto:  CineSphere
 # Archivo:   servidor/mqtt_bridge.py
 # Objetivo:  Puente de la PC a la nube: sube a Firebase lo que detecta la IA (escena y %) sin frenar el video
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

@@ -2,7 +2,7 @@
 # Proyecto:  CineSphere
 # Archivo:   servidor/ia/camara_usb.py
 # Objetivo:  Recibir en la PC el video de la ESP32-CAM por el cable USB (fotos JPEG seguidas por el puerto serie)
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

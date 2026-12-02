@@ -2,7 +2,7 @@
 # Proyecto:  CineSphere
 # Archivo:   servidor/ia/pagina_video.py
 # Objetivo:  Servidor local (http://localhost:8080) que entrega a la interfaz JavaFX el video y el resultado de la IA
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   hal/pwm_util.py
 # Objetivo:  Crear salidas PWM y fijar su ciclo de trabajo de forma compatible entre firmwares
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

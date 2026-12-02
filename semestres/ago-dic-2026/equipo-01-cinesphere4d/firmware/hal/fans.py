@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   hal/fans.py
 # Objetivo:  Controlar la potencia (0-100 %) de los dos ventiladores con el MOSFET AOD4184
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

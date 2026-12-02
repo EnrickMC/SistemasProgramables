@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/model/ActuatorSimulator.java
  * Objetivo:  Calcular sin el ESP32 cómo deberían estar los actuadores en un segundo de la línea de tiempo (mismas reglas que el firmware)
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

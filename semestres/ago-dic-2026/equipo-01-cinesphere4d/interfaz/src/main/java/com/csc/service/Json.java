@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/service/Json.java
  * Objetivo:  Lector y escritor de JSON mínimo, sin librerías, para presets, Firebase y la llave de servicio
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

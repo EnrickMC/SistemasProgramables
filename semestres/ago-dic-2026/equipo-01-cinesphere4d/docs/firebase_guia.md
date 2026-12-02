@@ -1,6 +1,6 @@
 # Guía: conectar CineSphere con Firebase (paso a paso)
 
-Proyecto CineSphere · Equipo 4 · Sistemas Programables (ISC TecNM León) · ago-dic-2026
+Proyecto CineSphere · Equipo 01 · Sistemas Programables (ISC TecNM León) · ago-dic-2026
 
 Mientras no hagas esto, **todo funciona igual** y se guarda solo en la PC (`%USERPROFILE%\.cinesphere\`).
 Cuando termines, la interfaz y el servidor de la IA suben solos a la nube. El plan gratuito (Spark) alcanza.

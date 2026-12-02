@@ -3,7 +3,7 @@ rem ============================================
 rem Proyecto:  cineSphere4D
 rem Archivo:   interfaz\instalar.bat
 rem Objetivo:  Revisar e instalar todo lo que necesita la PC para correr CineSphere (Java, Python, librerias, modelos)
-rem Equipo:    Equipo 4
+rem Equipo:    Equipo 01
 rem            - Aguirre Garcia Gabriel Enrique - 23240414
 rem            - Becerra Godinez Cristofer Haret - 23240370
 rem            - Ramos Lopez Hector Daniel - 23240423

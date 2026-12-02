@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   hal/humidifiers.py
 # Objetivo:  Encender y apagar los 4 humidificadores ACEBOTT (difusores) como si se presionara su botón
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

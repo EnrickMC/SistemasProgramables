@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/module-info.java
  * Objetivo:  Declarar el módulo com.csc de la interfaz: módulos que usa (JavaFX, HTTP, SimpleJavaBLE) y paquetes que abre a JavaFX
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

@@ -2,7 +2,7 @@
  * Proyecto:  cineSphere4D
  * Archivo:   interfaz/src/main/java/com/csc/view/ConnectionDialog.java
  * Objetivo:  Ventana de conexión: ESP32 (Bluetooth/WiFi y PIN), red WiFi para la cámara, Firebase y estado de la ESP32-CAM
- * Equipo:    Equipo 4
+ * Equipo:    Equipo 01
  *            - Aguirre García Gabriel Enrique — 23240414
  *            - Becerra Godinez Cristofer Haret — 23240370
  *            - Ramos López Héctor Daniel — 23240423

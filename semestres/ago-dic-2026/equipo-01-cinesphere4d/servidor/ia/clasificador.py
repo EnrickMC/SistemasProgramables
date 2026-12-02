@@ -2,7 +2,7 @@
 # Proyecto:  CineSphere
 # Archivo:   servidor/ia/clasificador.py
 # Objetivo:  Reconocer en una imagen escenas cítricas, de mar o de humo/viento con CLIP (sin entrenar nada)
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   esp32cam/main.py
 # Objetivo:  ESP32-CAM: video MJPEG por WiFi para la IA de la PC y enlace UART con el ESP32 principal (red WiFi y estado)
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423

@@ -3,7 +3,7 @@ rem ============================================
 rem Proyecto:  cineSphere4D
 rem Archivo:   interfaz\iniciar.bat
 rem Objetivo:  Abrir la interfaz de CineSphere (revisa antes que este todo instalado)
-rem Equipo:    Equipo 4
+rem Equipo:    Equipo 01
 rem            - Aguirre Garcia Gabriel Enrique - 23240414
 rem            - Becerra Godinez Cristofer Haret - 23240370
 rem            - Ramos Lopez Hector Daniel - 23240423

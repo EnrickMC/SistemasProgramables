@@ -2,7 +2,7 @@
 # Proyecto:  cineSphere4D
 # Archivo:   cam/cam_link.py
 # Objetivo:  Enlace UART ESP32 <-> ESP32-CAM (UART2, GPIO16/17): manda la red WiFi a la cámara y guarda su estado e IP
-# Equipo:    Equipo 4
+# Equipo:    Equipo 01
 #            - Aguirre García Gabriel Enrique — 23240414
 #            - Becerra Godinez Cristofer Haret — 23240370
 #            - Ramos López Héctor Daniel — 23240423
